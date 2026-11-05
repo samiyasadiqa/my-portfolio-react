@@ -8,7 +8,7 @@ const profile = {
   introduction:
     "I am a recent Health Informatics Technology graduate with hands-on experience in software development, quality assurance, application support, and healthcare technology. I enjoy building useful applications, solving technical problems, and creating reliable digital experiences.",
 
-  email: "YOUR_EMAIL_ADDRESS",
+  email: "samiyafatima82@gmail.com",
 
   linkedin: "https://www.linkedin.com/in/samiyafatima/",
 
