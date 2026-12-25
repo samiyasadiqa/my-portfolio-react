@@ -4,6 +4,8 @@ import profile from "./data/profile";
 import projects from "./data/projects";
 import skills from "./data/skills";
 import experience from "./data/experience";
+import ResumeButton from "./components/ResumeButton";
+import ScrollNavigation from "./components/ScrollNavigation";
 
 import "./App.css";
 
@@ -22,10 +24,18 @@ function App() {
           (project) => project.category === activeCategory
         );
 
-  const hasValidLink = (link) =>
-    link &&
-    link !== "YOUR_PROJECT_GITHUB_LINK" &&
-    link !== "";
+  const hasValidLink = (link) => {
+  if (typeof link !== "string" || !link.trim()) {
+    return false;
+  }
+
+  try {
+    const url = new URL(link);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+};
 
   return (
     <div className="portfolio">
@@ -44,6 +54,7 @@ function App() {
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact" className="nav-contact">Contact</a>
+        <ResumeButton />
        </nav>
       </header>
 
@@ -351,29 +362,33 @@ function App() {
                   ))}
                 </div>
 
-                <div className="project-links">
+                {(hasValidLink(project.github) || hasValidLink(project.demo)) && (
+  <div className="project-links">
 
-                  {hasValidLink(project.github) && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      GitHub ↗
-                    </a>
-                  )}
+    {hasValidLink(project.github) && (
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-link code-link"
+      >
+        View Code ↗
+      </a>
+    )}
 
-                  {hasValidLink(project.demo) && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live Demo ↗
-                    </a>
-                  )}
+    {hasValidLink(project.demo) && (
+      <a
+        href={project.demo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-link demo-link"
+      >
+        Live Demo ↗
+      </a>
+    )}
 
-                </div>
+  </div>
+)}
 
               </article>
             ))}
@@ -484,9 +499,11 @@ function App() {
           All rights reserved.
         </p>
 
-        <a href="#home">Back to top ↑</a>
+        
 
       </footer>
+        
+        <ScrollNavigation />
 
     </div>
   );

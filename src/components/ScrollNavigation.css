@@ -1,0 +1,64 @@
+
+.floating-scroll-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  background: #4dbfaf;
+  color: #111d2c;
+  border: 1px solid #4dbfaf;
+  border-radius: 50%;
+
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 600;
+
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(77, 191, 175, 0.2);
+  transition: all 0.25s ease;
+}
+
+.floating-scroll-btn:hover {
+  background: #65d6c5;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(77, 191, 175, 0.35);
+}
+
+.floating-scroll-btn:focus-visible {
+  outline: 2px solid #4dbfaf;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .floating-scroll-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-scroll-btn {
+    transition: none;
+  }
+}
+@media (max-width: 650px) {
+  .floating-scroll-btn {
+    width: 36px;
+    height: 36px;
+    bottom: 12px;
+    right: 10px;
+    font-size: 18px;
+  }
+}
